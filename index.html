@@ -121,6 +121,8 @@ p{margin:0}
 
 /* ---------- section shells ---------- */
 .section{padding:44px 0}
+section[id]{scroll-margin-top:72px}
+.success{scroll-margin-top:84px}
 .section-light{background:var(--paper);color:var(--ink)}
 .section-light .lead{color:#5d5852}
 .kicker{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
@@ -300,6 +302,9 @@ td:first-child,th:first-child{font-weight:700}
   .two-col{grid-template-columns:1fr 1fr}
   .feats{grid-template-columns:1fr 1fr}
   .ship-list{grid-template-columns:1fr 1fr}
+}
+@media (max-width:899px){
+  .footer{padding-bottom:96px}
 }
 @media (min-width:900px){
   :root{--pad:36px}
