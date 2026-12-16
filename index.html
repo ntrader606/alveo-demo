@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALVEO — ترينج أوريجنال | نسخة تجريبية</title>
+<meta name="description" content="نسخة تجريبية من متجر ALVEO للملابس الرياضية: منتج واحد، مقاسات وألوان، وطلب بالدفع عند الاستلام.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:title" content="ALVEO — نسخة تجريبية">
+<meta property="og:description" content="متجر تجريبي: ترينج ALVEO أوريجنال، مقاسات وألوان، وطلب بالدفع عند الاستلام.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0b0c;
+  --ink-2:#141416;
+  --ink-3:#1d1d20;
+  --paper:#f4f1ea;
+  --paper-2:#eae5db;
+  --volt:#d8ff3e;
+  --muted:#8f8b85;
+  --muted-dark:#a6a29b;
+  --line:#e2ddd2;
+  --line-dark:rgba(244,241,234,.14);
+  --danger:#e5442f;
+  --radius:18px;
+  --pad:20px;
+  --maxw:1120px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ink);color:var(--paper);
+  font-family:'Almarai',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+p{margin:0}
+:focus-visible{outline:2px solid var(--volt);outline-offset:3px}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- demo ribbon ---------- */
+.ribbon{
+  background:var(--volt);color:#0b0b0c;text-align:center;
+  font-size:12.5px;font-weight:700;padding:7px 12px;letter-spacing:.01em;
+}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:40;background:rgba(11,11,12,.92);
+  backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line-dark);
+}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
+.brand{font-weight:800;font-size:19px;letter-spacing:.18em;direction:ltr}
+.brand span{color:var(--volt)}
+.nav-links{display:none;gap:22px;font-size:14px;color:var(--muted-dark)}
+.nav-links a:hover{color:var(--paper)}
+.nav-cta{
+  background:var(--paper);color:var(--ink);border:0;border-radius:999px;
+  padding:10px 18px;font-size:13.5px;font-weight:700;min-height:40px;
+}
+.nav-cta:hover{background:var(--volt)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line-dark)}
+.hero-in{padding:34px 0 0;display:grid;gap:18px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;
+  letter-spacing:.02em;color:var(--volt);border:1px solid rgba(216,255,62,.35);
+  border-radius:999px;padding:5px 12px;width:max-content;
+}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--volt);display:block}
+.hero h1{font-size:clamp(34px,10.5vw,64px);letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--volt)}
+.hero-sub{color:var(--muted-dark);font-size:15.5px;max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:50px;padding:0 22px;border-radius:999px;border:1px solid transparent;
+  font-weight:700;font-size:15px;transition:transform .15s ease,background .15s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:var(--volt);color:#0b0b0c}
+.btn-primary:hover{background:#e6ff7a}
+.btn-ghost{background:transparent;color:var(--paper);border-color:var(--line-dark)}
+.btn-ghost:hover{border-color:var(--paper)}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-block{width:100%}
+.hero-note{font-size:12.5px;color:var(--muted);display:flex;gap:7px;align-items:flex-start;padding-bottom:4px}
+.hero-note b{color:var(--muted-dark);font-weight:700}
+.hero-art{position:relative;margin-top:2px;padding-bottom:0}
+.hero-art .volt-arc{
+  position:absolute;inset-inline-start:-18%;top:6%;width:120%;height:86%;
+  background:radial-gradient(closest-side,rgba(216,255,62,.16),transparent 72%);
+  pointer-events:none;
+}
+.hero-tag{
+  position:absolute;inset-inline-end:2px;top:10px;writing-mode:vertical-rl;
+  font-size:11px;letter-spacing:.34em;color:var(--muted);font-weight:700;
+  direction:ltr;text-transform:uppercase;
+}
+.flat{width:100%;height:auto;max-height:56vh;margin:0 auto}
+.hero-marquee{
+  border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);
+  margin-top:14px;overflow:hidden;
+}
+.hero-marquee ul{
+  display:flex;gap:26px;list-style:none;margin:0;padding:11px 0;
+  font-size:12px;letter-spacing:.14em;color:var(--muted);white-space:nowrap;
+  animation:slide 26s linear infinite;direction:ltr;
+}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.hero-marquee ul{animation:none}}
+
+/* ---------- section shells ---------- */
+.section{padding:44px 0}
+.section-light{background:var(--paper);color:var(--ink)}
+.section-light .lead{color:#5d5852}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+.section-light .kicker{color:#8a837a}
+.h2{font-size:clamp(24px,6.6vw,36px);letter-spacing:-.02em}
+.lead{color:var(--muted-dark);font-size:15px;margin-top:10px;max-width:52ch}
+
+/* ---------- product ---------- */
+.product-grid{display:grid;gap:22px;margin-top:22px}
+.gallery{display:grid;gap:10px}
+.gallery-main{
+  position:relative;background:var(--paper-2);border-radius:var(--radius);
+  overflow:hidden;aspect-ratio:4/4.4;
+}
+.gallery-main svg{width:100%;height:100%}
+.gallery-main .frame-note{
+  position:absolute;inset-block-end:10px;inset-inline-start:12px;
+  font-size:11px;color:#6c665e;background:rgba(244,241,234,.86);
+  border-radius:999px;padding:3px 9px;
+}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.thumb{
+  background:var(--paper-2);border:1.5px solid transparent;border-radius:12px;
+  padding:0;overflow:hidden;aspect-ratio:1/1;
+}
+.thumb[aria-current="true"]{border-color:var(--ink)}
+.thumb svg{width:100%;height:100%}
+.buy{display:grid;gap:16px;align-content:start}
+.buy h1{font-size:clamp(26px,7.4vw,38px);letter-spacing:-.02em}
+.buy .meta{font-size:13.5px;color:#6c665e}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price .now{font-size:28px;font-weight:800;color:var(--ink)}
+.price .cur{font-size:14px;font-weight:700;color:#6c665e}
+.price .was{font-size:14px;color:#9a938a;text-decoration:line-through}
+.opt{border:0;padding:0;margin:0}
+.opt legend{font-size:13px;font-weight:700;margin-bottom:8px;display:block}
+.opt legend .hint{font-weight:400;color:#7d766d;font-size:12.5px}
+.swatches{display:flex;gap:10px}
+.swatch{
+  width:44px;height:44px;border-radius:50%;border:1.5px solid #cfc7bb;position:relative;
+  padding:0;
+}
+.swatch::after{
+  content:"";position:absolute;inset:-5px;border-radius:50%;
+  border:1.5px solid transparent;
+}
+.swatch[aria-pressed="true"]::after{border-color:var(--ink)}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.size{
+  min-width:52px;min-height:46px;border-radius:10px;border:1.5px solid #d5cdc1;
+  background:transparent;font-weight:700;font-size:14px;
+}
+.size[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.link-quiet{
+  background:none;border:0;padding:0;font-size:12.5px;font-weight:700;
+  text-decoration:underline;text-underline-offset:3px;color:#5d5852;
+}
+.summary{
+  border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fbf9f5;
+  color:var(--ink);font-size:14px;display:grid;gap:8px;
+}
+.summary .row{display:flex;justify-content:space-between;gap:12px}
+.summary .row b{font-weight:700}
+.summary .row.total{border-top:1px solid var(--line);padding-top:9px;font-size:16px}
+.note-line{font-size:12.5px;color:#7d766d;display:flex;gap:7px;align-items:flex-start}
+.note-line b{font-weight:700;color:#5d5852;white-space:nowrap}
+
+/* ---------- features ---------- */
+.feats{display:grid;gap:14px;margin-top:22px}
+.feat{border:1px solid var(--line-dark);border-radius:14px;padding:16px 18px;background:var(--ink-2)}
+.feat h3{font-size:16px;margin-bottom:4px}
+.feat p{font-size:14px;color:var(--muted-dark)}
+.feat .num{font-size:11px;letter-spacing:.18em;color:var(--volt);font-weight:700;direction:ltr}
+
+/* ---------- size chart ---------- */
+.table-wrap{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:340px;font-size:14px}
+th,td{padding:11px 12px;text-align:center;border-bottom:1px solid var(--line)}
+th{background:#efeae1;font-weight:700;font-size:12.5px}
+tbody tr:last-child td{border-bottom:0}
+td:first-child,th:first-child{font-weight:700}
+
+/* ---------- order form ---------- */
+.order-grid{display:grid;gap:22px;margin-top:22px}
+.form-card{background:#fbf9f5;color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:13px;font-weight:700}
+.field .req{color:var(--danger)}
+.field input,.field select,.field textarea{
+  width:100%;min-height:48px;border:1.5px solid #d5cdc1;border-radius:10px;
+  background:#fff;padding:11px 12px;font:inherit;font-size:15px;color:var(--ink);
+}
+.field textarea{min-height:86px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink);outline:none}
+.field[data-invalid="true"] input,.field[data-invalid="true"] select,.field[data-invalid="true"] textarea{border-color:var(--danger)}
+.err{font-size:12.5px;color:var(--danger);font-weight:700;display:none}
+.field[data-invalid="true"] .err{display:block}
+.two-col{display:grid;gap:14px}
+.success{
+  border:1.5px solid var(--ink);border-radius:var(--radius);padding:20px;background:#fff;
+}
+.success h3{font-size:20px;margin-bottom:8px}
+.success p{font-size:14px;color:#4b4640}
+.pill-demo{
+  display:inline-block;background:var(--ink);color:var(--volt);font-size:11.5px;
+  font-weight:700;border-radius:999px;padding:4px 11px;margin-bottom:12px;letter-spacing:.02em;
+}
+.msg-box{
+  background:#f2efe8;border:1px dashed #c9c1b4;border-radius:10px;padding:12px;
+  font-size:13.5px;white-space:pre-wrap;line-height:1.75;margin-top:12px;color:#3d3934;
+}
+
+/* ---------- shipping ---------- */
+.ship-list{display:grid;gap:12px;margin-top:20px}
+.ship{border:1px solid var(--line-dark);border-radius:14px;padding:16px 18px;background:var(--ink-2)}
+.ship .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.ship h3{font-size:15.5px}
+.ship .fee{font-weight:800;color:var(--volt);white-space:nowrap}
+.ship p{font-size:13.5px;color:var(--muted-dark);margin-top:4px}
+.returns{display:grid;gap:10px;margin-top:18px}
+.returns li{font-size:14px;color:var(--muted-dark);margin-bottom:2px}
+.returns ul{margin:0;padding-inline-start:20px}
+
+/* ---------- contact ---------- */
+.contact-card{
+  border:1px solid var(--line-dark);border-radius:var(--radius);padding:20px;
+  background:var(--ink-2);display:grid;gap:14px;
+}
+.contact-row{display:flex;align-items:center;gap:12px;font-size:14px}
+.contact-row .ic{
+  width:38px;height:38px;border-radius:11px;background:rgba(216,255,62,.12);
+  display:grid;place-items:center;flex:0 0 auto;color:var(--volt);font-weight:800;font-size:12.5px;
+}
+.contact-row span b{display:block;font-weight:700}
+.contact-row span i{font-style:normal;font-size:12.5px;color:var(--muted)}
+
+/* ---------- footer ---------- */
+.footer{border-top:1px solid var(--line-dark);padding:30px 0 40px;background:var(--ink)}
+.footer .brand{font-size:26px;margin-bottom:10px;text-align:right}
+.footer p{font-size:12.5px;color:var(--muted);max-width:70ch}
+.footer .legal{margin-top:14px;display:grid;gap:6px}
+.footer .legal a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- sticky mobile bar ---------- */
+.sticky-bar{
+  position:fixed;inset-inline:0;bottom:0;z-index:50;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(11,11,12,.96);border-top:1px solid var(--line-dark);
+  transform:translateY(120%);transition:transform .25s ease;
+}
+.sticky-bar[data-show="true"]{transform:translateY(0)}
+.sticky-bar .sb-price{font-weight:800;font-size:15px;display:grid;line-height:1.25}
+.sticky-bar .sb-price i{font-style:normal;font-size:11.5px;color:var(--muted);font-weight:400}
+.sticky-bar .btn{min-height:44px;padding:0 18px;font-size:14px}
+
+/* ---------- modal ---------- */
+.modal{
+  position:fixed;inset:0;z-index:60;display:none;place-items:end center;
+  background:rgba(0,0,0,.6);padding:0;
+}
+.modal[data-open="true"]{display:grid}
+.modal-card{
+  width:100%;max-width:520px;background:var(--paper);color:var(--ink);
+  border-radius:20px 20px 0 0;padding:20px;max-height:88vh;overflow:auto;
+}
+.modal-card h3{font-size:19px;margin-bottom:8px}
+.modal-card p{font-size:13.5px;color:#4b4640}
+.modal-close{
+  border:0;background:#e6e0d5;border-radius:999px;min-height:44px;padding:0 18px;
+  font-weight:700;font-size:14px;width:100%;margin-top:14px;
+}
+.copy-state{font-size:12.5px;font-weight:700;color:#3f6b3f;margin-top:8px;min-height:18px}
+
+/* ---------- breakpoints ---------- */
+@media (min-width:640px){
+  :root{--pad:28px}
+  .two-col{grid-template-columns:1fr 1fr}
+  .feats{grid-template-columns:1fr 1fr}
+  .ship-list{grid-template-columns:1fr 1fr}
+}
+@media (min-width:900px){
+  :root{--pad:36px}
+  .nav-links{display:flex}
+  .hero-in{grid-template-columns:1.05fr .95fr;align-items:center;padding:56px 0 34px;gap:28px}
+  .hero-art{margin-top:0}
+  .flat{max-height:66vh}
+  .product-grid{grid-template-columns:1.05fr .95fr;gap:34px;align-items:start}
+  .order-grid{grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
+  .feats{grid-template-columns:repeat(4,1fr)}
+  .sticky-bar{display:none}
+  .section{padding:64px 0}
+  .modal{place-items:center;padding:20px}
+  .modal-card{border-radius:20px}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">نسخة تجريبية للعرض — مفيش منتجات حقيقية ولا أوردرات بتتسجل</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <div class="brand">ALV<span>E</span>O</div>
+    <nav class="nav-links" aria-label="أقسام الموقع">
+      <a href="#product">المنتج</a>
+      <a href="#sizes">المقاسات</a>
+      <a href="#shipping">الشحن</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <a class="nav-cta" href="#order">اطلب الآن</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow"><i></i>مجموعة واحدة · قطعة واحدة</span>
+      <h1>هدوم تتحرك <em>معاك</em>،<br>مش ضدك.</h1>
+      <p class="hero-sub">ترينج ALVEO أوريجنال: جاكيت وبنطلون بقصّة مريحة وقماش يستحمل الحركة والغسيل. قطعة واحدة، معمولة صح.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#order">اطلب بالدفع عند الاستلام</a>
+        <a class="btn btn-ghost" href="#product">شوف التفاصيل</a>
+      </div>
+      <p class="hero-note" style="margin-top:16px"><b>ملاحظة:</b> الصور هنا رسومات بالكود، مش صور فوتوغرافية للمنتج.</p>
+    </div>
+    <div class="hero-art">
+      <div class="volt-arc" aria-hidden="true"></div>
+      <span class="hero-tag">Alveo Original</span>
+      <svg class="flat" viewBox="0 0 400 400" role="img" aria-label="رسم توضيحي لترينج ALVEO: جاكيت وبنطلون">
+        <defs>
+          <linearGradient id="heroFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".08"/>
+            <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+                <g style="--g-main:#242427;--g-dark:#1a1a1d;--g-line:#3d3d43;--g-accent:#d8ff3e">
+          <path d="M146 62 L94 84 L66 262 L116 276 L140 132 Z" fill="var(--g-main)" stroke="var(--g-line)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M254 62 L306 84 L334 262 L284 276 L260 132 Z" fill="var(--g-main)" stroke="var(--g-line)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M146 62 Q200 46 254 62 L264 286 Q200 300 136 286 Z" fill="var(--g-main)" stroke="var(--g-line)" stroke-width="2"/>
+          <path d="M146 62 Q200 46 254 62 L252 78 Q200 62 148 78 Z" fill="var(--g-dark)"/>
+          <path d="M178 56 Q200 84 222 56 L228 72 Q200 100 172 72 Z" fill="var(--g-line)"/>
+          <line x1="200" y1="86" x2="200" y2="290" stroke="var(--g-line)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <circle cx="200" cy="88" r="4" fill="var(--g-accent)"/>
+          <path d="M150 214 L188 230" stroke="var(--g-line)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M250 214 L212 230" stroke="var(--g-line)" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="136" y="286" width="128" height="15" fill="var(--g-dark)"/>
+          <g stroke="var(--g-line)" stroke-width="1.3">
+            <line x1="152" y1="286" x2="152" y2="301"/><line x1="168" y1="286" x2="168" y2="301"/>
+            <line x1="184" y1="286" x2="184" y2="301"/><line x1="200" y1="286" x2="200" y2="301"/>
+            <line x1="216" y1="286" x2="216" y2="301"/><line x1="232" y1="286" x2="232" y2="301"/>
+            <line x1="248" y1="286" x2="248" y2="301"/>
+          </g>
+          <g stroke="var(--g-dark)" stroke-width="1.3">
+            <line x1="74" y1="254" x2="114" y2="268"/><line x1="326" y1="254" x2="286" y2="268"/>
+          </g>
+          <text x="156" y="118" fill="var(--g-accent)" font-family="Almarai,sans-serif" font-size="13" font-weight="800" letter-spacing="1.6">ALVEO</text>
+          <line x1="200" y1="318" x2="200" y2="352" stroke="var(--g-accent)" stroke-width="2" opacity=".5"/>
+          <text x="200" y="376" fill="#6f6a64" font-family="Almarai,sans-serif" font-size="10" letter-spacing="3" text-anchor="middle">ORIGINAL</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-marquee" aria-hidden="true">
+    <ul>
+      <li>ALVEO ORIGINAL</li><li>·</li><li>COTTON BLEND</li><li>·</li><li>MADE FOR MOVEMENT</li><li>·</li><li>CASH ON DELIVERY</li><li>·</li>
+      <li>ALVEO ORIGINAL</li><li>·</li><li>COTTON BLEND</li><li>·</li><li>MADE FOR MOVEMENT</li><li>·</li><li>CASH ON DELIVERY</li><li>·</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-light" id="product">
+  <div class="wrap">
+    <p class="kicker">المنتج</p>
+    <h2 class="h2">ترينج ALVEO أوريجنال</h2>
+    <p class="lead">قطعتين: جاكيت بسحاب كامل، وبنطلون بحزام مطاط. قصّة واسعة شوية، شريط ALVEO على الجنب، وقماش ثقيل مش شفاف.</p>
+
+    <div class="product-grid">
+      <div class="gallery" id="gallery" style="--g-main:#2b2b2f;--g-dark:#1c1c1f;--g-line:#3a3a3f;--g-accent:#d8ff3e">
+        <div class="gallery-main">
+          <div id="frame-slot"></div>
+          <span class="frame-note">رسم توضيحي بالكود</span>
+        </div>
+        <div class="thumbs" role="group" aria-label="صور المنتج">
+          <button class="thumb" type="button" data-frame="jacket" aria-current="true" aria-label="الجاكيت">
+            <svg viewBox="0 0 120 140" aria-hidden="true">
+              <path d="M42 22 L26 30 L18 92 L32 96 L40 48 Z" fill="var(--g-main)" stroke="var(--g-line)" stroke-width="1.5"/>
+              <path d="M78 22 L94 30 L102 92 L88 96 L80 48 Z" fill="var(--g-main)" stroke="var(--g-line)" stroke-width="1.5"/>
+              <path d="M42 22 Q60 17 78 22 L80 118 Q60 123 40 118 Z" fill="var(--g-main)" stroke="var(--g-line)" stroke-width="1.5"/>
+              <line x1="60" y1="34" x2="60" y2="120" stroke="var(--g-line)" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="40" y="118" width="40" height="5" fill="var(--g-dark)"/>
+            </svg>
+          </button>
+          <button class="thumb" type="button" data-frame="pants" aria-current="false" aria-label="البنطلون">
+            <svg viewBox="0 0 120 140" aria-hidden="true">
+              <path d="M36 22 L84 22 L82 128 L64 128 L60 74 L56 128 L38 128 Z" fill="var(--g-main)" stroke="var(--g-line)" stroke-width="1.5"/>
+              <rect x="36" y="22" width="48" height="8" fill="var(--g-dark)"/>
+              <line x1="40" y1="36" x2="40" y2="126" stroke="var(--g-accent)" stroke-width="2"/>
+              <line x1="80" y1="36" x2="80" y2="126" stroke="var(--g-accent)" stroke-width="2"/>
+            </svg>
+          </button>
+          <button class="thumb" type="button" data-frame="detail" aria-current="false" aria-label="تفاصيل الخامة">
+            <svg viewBox="0 0 120 140" aria-hidden="true">
+              <rect x="14" y="30" width="92" height="80" rx="6" fill="var(--g-main)" stroke="var(--g-line)" stroke-width="1.5"/>
+              <g stroke="var(--g-line)" stroke-width="1" opacity=".8">
+                <line x1="14" y1="44" x2="106" y2="44"/><line x1="14" y1="58" x2="106" y2="58"/>
+                <line x1="14" y1="72" x2="106" y2="72"/><line x1="14" y1="86" x2="106" y2="86"/>
+                <line x1="14" y1="100" x2="106" y2="100"/>
+              </g>
+              <rect x="14" y="94" width="92" height="10" fill="var(--g-accent)"/>
+              <text x="26" y="124" fill="var(--g-line)" font-size="9" font-family="Almarai,sans-serif">ALVEO</text>
+            </svg>
+          </button>
+          <button class="thumb" type="button" data-frame="colors" aria-current="false" aria-label="الألوان">
+            <svg viewBox="0 0 120 140" aria-hidden="true">
+              <circle cx="46" cy="56" r="20" fill="#17171a" stroke="#cfc7bb"/>
+              <circle cx="74" cy="70" r="20" fill="#4a5340" stroke="#cfc7bb"/>
+              <circle cx="46" cy="88" r="20" fill="#6f7175" stroke="#cfc7bb"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="buy">
+        <div>
+          <p class="meta">جاكيت + بنطلون · قطن مخلوط · موديل 2026</p>
+          <h1>ترينج ALVEO أوريجنال</h1>
+        </div>
+        <div class="price">
+          <span class="now" id="price-now">1,450</span>
+          <span class="cur">جنيه</span>
+          <span class="was">1,900 جنيه</span>
+        </div>
+
+        <fieldset class="opt">
+          <legend>اللون <span class="hint" id="color-name">أسود</span></legend>
+          <div class="swatches" role="group" aria-label="اختيار اللون">
+            <button class="swatch" type="button" data-color="black" aria-pressed="true" aria-label="أسود" style="background:#17171a"></button>
+            <button class="swatch" type="button" data-color="olive" aria-pressed="false" aria-label="زيتي" style="background:#4a5340"></button>
+            <button class="swatch" type="button" data-color="grey" aria-pressed="false" aria-label="رمادي فحمي" style="background:#6f7175"></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="opt">
+          <legend>المقاس <span class="hint">اختار مقاسك</span></legend>
+          <div class="sizes" role="group" aria-label="اختيار المقاس">
+            <button class="size" type="button" data-size="S" aria-pressed="false">S</button>
+            <button class="size" type="button" data-size="M" aria-pressed="false">M</button>
+            <button class="size" type="button" data-size="L" aria-pressed="false">L</button>
+            <button class="size" type="button" data-size="XL" aria-pressed="false">XL</button>
+            <button class="size" type="button" data-size="XXL" aria-pressed="false">XXL</button>
+          </div>
+          <p style="margin-top:8px"><a class="link-quiet" href="#sizes">مش عارف مقاسك؟ شوف جدول المقاسات</a></p>
+        </fieldset>
+
+        <div class="summary" aria-live="polite">
+          <div class="row"><span>المنتج</span><b>ترينج أوريجنال</b></div>
+          <div class="row"><span>اللون والمقاس</span><b id="sum-variant">أسود · لسه ماختارش</b></div>
+          <div class="row"><span>السعر</span><b id="sum-price">1,450 جنيه</b></div>
+        </div>
+
+        <a class="btn btn-dark btn-block" href="#order" id="to-order">كمّل الطلب</a>
+        <p class="note-line"><b>الدفع:</b> عند الاستلام. بتدفع للمندوب لما الأوردر يوصلك.</p>
+        <p class="note-line"><b>تجريبي:</b> السعر والمقاسات والمواصفات كلها أمثلة للعرض، مش بيانات منتج حقيقي.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="details">
+  <div class="wrap">
+    <p class="kicker">التفاصيل</p>
+    <h2 class="h2">إيه اللي بيميز القطعة</h2>
+    <div class="feats">
+      <div class="feat"><div class="num">01</div><h3>الخامة</h3><p>قطن مخلوط مع بوليستر، وزن متوسط لثقيل. مش شفاف ومش بيتكبش بسهولة.</p></div>
+      <div class="feat"><div class="num">02</div><h3>القصّة</h3><p>واسعة شوية عند الكتف والرجل، عشان تتحرك براحتك من غير ما تبان مبلبطة.</p></div>
+      <div class="feat"><div class="num">03</div><h3>التفاصيل</h3><p>سحاب كامل، جيبين، حزام مطاط، وشريط ALVEO على جنب البنطلون.</p></div>
+      <div class="feat"><div class="num">04</div><h3>العناية</h3><p>غسيل على 30 درجة، من غير كلور، والكوي على حرارة منخفضة.</p></div>
+    </div>
+    <p class="note-line" style="margin-top:16px"><b>تنبيه:</b> المواصفات دي وصف تجريبي للعرض، مش مواصفات مؤكدة من المصنع.</p>
+  </div>
+</section>
+
+<section class="section section-light" id="sizes">
+  <div class="wrap">
+    <p class="kicker">المقاسات</p>
+    <h2 class="h2">جدول المقاسات</h2>
+    <p class="lead">القياسات بالسنتيمتر، ومقاسات الجسم مش مقاس القطعة. لو بين مقاسين، خد الأكبر. (الوزن التقريبي: S من 55 لـ 65 كجم، M من 65 لـ 75، L من 75 لـ 85، XL من 85 لـ 95، XXL من 95 لـ 105.)</p>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr">جدول مقاسات ترينج ALVEO أوريجنال</caption>
+        <thead>
+          <tr><th scope="col">المقاس</th><th scope="col">الصدر</th><th scope="col">الوسط</th><th scope="col">الطول</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>S</td><td>88–94</td><td>74–80</td><td>165–172</td></tr>
+          <tr><td>M</td><td>95–101</td><td>81–87</td><td>170–176</td></tr>
+          <tr><td>L</td><td>102–108</td><td>88–94</td><td>174–180</td></tr>
+          <tr><td>XL</td><td>109–116</td><td>95–102</td><td>178–184</td></tr>
+          <tr><td>XXL</td><td>117–124</td><td>103–110</td><td>182–188</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-line" style="margin-top:12px"><b>تنبيه:</b> الجدول ده مثال للعرض. المقاسات الحقيقية بتتظبط على قياسات المصنع.</p>
+  </div>
+</section>
+
+<section class="section" id="order">
+  <div class="wrap">
+    <p class="kicker">الطلب</p>
+    <h2 class="h2">اطلب بالدفع عند الاستلام</h2>
+    <p class="lead">املا البيانات، وهنكلمك نأكد الأوردر قبل الشحن. مفيش دفع أونلاين.</p>
+
+    <div class="order-grid">
+      <form class="form-card" id="order-form" novalidate>
+        <div class="field" data-field="name">
+          <label for="f-name">الاسم بالكامل <span class="req">*</span></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="محمد أحمد" aria-describedby="e-name">
+          <span class="err" id="e-name">اكتب اسمك بالكامل (٣ حروف على الأقل).</span>
+        </div>
+
+        <div class="field" data-field="phone">
+          <label for="f-phone">رقم الموبايل <span class="req">*</span></label>
+          <input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" aria-describedby="e-phone">
+          <span class="err" id="e-phone">رقم مصري مكون من ١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.</span>
+        </div>
+
+        <div class="two-col">
+          <div class="field" data-field="gov">
+            <label for="f-gov">المحافظة <span class="req">*</span></label>
+            <select id="f-gov" name="gov" aria-describedby="e-gov">
+              <option value="">اختار المحافظة</option>
+            </select>
+            <span class="err" id="e-gov">اختار المحافظة عشان نحسب الشحن.</span>
+          </div>
+          <div class="field" data-field="qty">
+            <label for="f-qty">الكمية</label>
+            <div style="display:flex;align-items:center;gap:10px">
+              <button type="button" class="size" id="qty-minus" aria-label="تقليل الكمية" style="min-width:46px">−</button>
+              <input id="f-qty" name="qty" type="text" inputmode="numeric" value="1" readonly style="text-align:center;max-width:70px">
+              <button type="button" class="size" id="qty-plus" aria-label="زيادة الكمية" style="min-width:46px">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" data-field="address">
+          <label for="f-address">العنوان بالتفصيل <span class="req">*</span></label>
+          <textarea id="f-address" name="address" placeholder="الشارع، رقم العمارة، الدور، وأقرب علامة مميزة" aria-describedby="e-address"></textarea>
+          <span class="err" id="e-address">اكتب عنوان واضح (١٠ حروف على الأقل).</span>
+        </div>
+
+        <div class="field" data-field="notes">
+          <label for="f-notes">ملاحظات (اختياري)</label>
+          <input id="f-notes" name="notes" type="text" placeholder="وقت مناسب للتوصيل، أو أي تفاصيل تانية">
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit" id="submit-btn">تأكيد الطلب</button>
+        <p class="note-line" style="margin-top:12px"><b>نسخة تجريبية:</b> النموذج ده مش متوصل بأي سيرفر. مفيش أوردر بيتم تسجيله ولا إرساله.</p>
+      </form>
+
+      <div>
+        <div class="summary" id="order-summary" aria-live="polite" style="margin-bottom:14px">
+          <div class="row"><span>المنتج</span><b>ترينج ALVEO أوريجنال</b></div>
+          <div class="row"><span>اللون</span><b id="o-color">أسود</b></div>
+          <div class="row"><span>المقاس</span><b id="o-size">لسه ماختارش</b></div>
+          <div class="row"><span>الكمية</span><b id="o-qty">1</b></div>
+          <div class="row"><span>سعر القطعة</span><b id="o-unit">1,450 جنيه</b></div>
+          <div class="row"><span>الشحن</span><b id="o-ship">يتحدد بعد المحافظة</b></div>
+          <div class="row total"><span>الإجمالي</span><b id="o-total">—</b></div>
+        </div>
+
+        <div class="contact-card" style="margin-bottom:14px">
+          <div class="contact-row">
+            <div class="ic">14</div>
+            <span><b>استرجاع خلال 14 يوم</b><i>لو القطعة ما اتبستش والغلاف موجود.</i></span>
+          </div>
+          <div class="contact-row">
+            <div class="ic">2–5</div>
+            <span><b>مدة التوصيل</b><i>أيام عمل حسب المحافظة.</i></span>
+          </div>
+        </div>
+
+        <button class="btn btn-ghost btn-block" type="button" id="wa-open">اطلب على واتساب بدل الفورم</button>
+      </div>
+    </div>
+
+    <div id="success-slot" style="margin-top:22px"></div>
+  </div>
+</section>
+
+<section class="section" id="shipping">
+  <div class="wrap">
+    <p class="kicker">الشحن والاسترجاع</p>
+    <h2 class="h2">الشحن بيوصل فين وبكام</h2>
+    <p class="lead">التوصيل لكل محافظات مصر، والدفع للمندوب عند الاستلام. الأرقام دي أمثلة للعرض.</p>
+    <div class="ship-list">
+      <div class="ship">
+        <div class="top"><h3>القاهرة والجيزة والقليوبية والإسكندرية</h3><span class="fee">65 جنيه</span></div>
+        <p>التوصيل في 1–2 يوم عمل.</p>
+      </div>
+      <div class="ship">
+        <div class="top"><h3>الدلتا والقناة</h3><span class="fee">75 جنيه</span></div>
+        <p>الدقهلية، الشرقية، الغربية، المنوفية، كفر الشيخ، دمياط، بورسعيد، الإسماعيلية، السويس، البحيرة. 2–4 أيام عمل.</p>
+      </div>
+      <div class="ship">
+        <div class="top"><h3>الصعيد والمحافظات البعيدة</h3><span class="fee">90 جنيه</span></div>
+        <p>الفيوم، بني سويف، المنيا، أسيوط، سوهاج، قنا، الأقصر، أسوان، البحر الأحمر، مطروح، سيناء، الوادي الجديد. 3–5 أيام عمل.</p>
+      </div>
+      <div class="ship">
+        <div class="top"><h3>الاسترجاع والاستبدال</h3><span class="fee">14 يوم</span></div>
+        <p>استرجاع أو استبدال خلال 14 يوم من الاستلام، بشرط إن القطعة ما اتبستش والغلاف موجود. الشحن على العميل إلا لو القطعة فيها عيب.</p>
+      </div>
+    </div>
+    <div class="returns">
+      <ul>
+        <li>الشحن مجاني للأوردرات فوق 2,500 جنيه.</li>
+        <li>لو الأوردر رجع، المبلغ بيرجع كاش أو تحويل خلال 5 أيام عمل.</li>
+        <li>بنكلم كل عميل قبل الشحن لتأكيد العنوان والمقاس.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <p class="kicker">تواصل</p>
+    <h2 class="h2">محتاج مساعدة؟</h2>
+    <p class="lead">أسرع طريقة للتواصل هي واتساب. بنرد من 10 صباحًا لـ 8 مساءً، من السبت للخميس.</p>
+    <div class="contact-card" style="margin-top:20px">
+      <div class="contact-row">
+        <div class="ic">W</div>
+        <span><b>واتساب</b><i>في النسخة التجريبية الرقم مش متوصل — الزرار بيوريك الرسالة اللي هتتبعت.</i></span>
+      </div>
+      <div class="contact-row">
+        <div class="ic">@</div>
+        <span><b>إنستجرام</b><i><bdi dir="ltr">@alveo.store</bdi> — حساب تجريبي، مش موجود.</i></span>
+      </div>
+      <div class="contact-row">
+        <div class="ic">؟</div>
+        <span><b>الأسئلة الشائعة</b><i>المقاس، الشحن، والاسترجاع كلهم فوق في الصفحة.</i></span>
+      </div>
+      <button class="btn btn-primary btn-block" type="button" id="wa-open-2">افتح رسالة واتساب</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="brand">ALV<span style="color:var(--volt)">E</span>O</div>
+    <p>دي نسخة تجريبية من موقع ALVEO للملابس الرياضية. المنتج خيالي، والأسعار والمقاسات وشروط الشحن أمثلة للعرض، ومفيش أوردرات بتتسجل ولا مدفوعات بتتحصل.</p>
+    <div class="legal">
+      <p>الصور كلها رسومات SVG مكتوبة بالكود، مفيش صور فوتوغرافية مستخدمة.</p>
+      <p>© 2026 ALVEO — صفحة تجريبية.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-bar" id="sticky-bar" data-show="false">
+  <div class="sb-price"><span id="sb-price">1,450 جنيه</span><i id="sb-variant">اختار اللون والمقاس</i></div>
+  <a class="btn btn-primary" href="#order">اطلب الآن</a>
+</div>
+
+<div class="modal" id="wa-modal" role="dialog" aria-modal="true" aria-labelledby="wa-title" data-open="false">
+  <div class="modal-card">
+    <h3 id="wa-title">رسالة الواتساب</h3>
+    <p>في المتجر الحقيقي الزرار ده بيفتح واتساب برقم المتجر والرسالة جاهزة. في النسخة التجريبية الرقم مش متوصل، فدي الرسالة اللي كانت هتتبعت:</p>
+    <div class="msg-box" id="wa-text">—</div>
+    <button class="btn btn-dark btn-block" type="button" id="wa-copy" style="margin-top:14px">انسخ الرسالة</button>
+    <div class="copy-state" id="copy-state" role="status"></div>
+    <button class="modal-close" type="button" id="wa-close">قفل</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var PRICE = 1450, COMPARE = 1900, MAXQTY = 5;
+  var COLORS = {
+    black:{ name:'أسود', main:'#2b2b2f', dark:'#1c1c1f', line:'#3a3a3f', accent:'#d8ff3e' },
+    olive:{ name:'زيتي', main:'#4a5340', dark:'#333a2c', line:'#5d6850', accent:'#d8ff3e' },
+    grey:{  name:'رمادي فحمي', main:'#6f7175', dark:'#4d4f52', line:'#83858a', accent:'#d8ff3e' }
+  };
+  var GOVS = [
+    { n:'القاهرة', f:65, t:'القاهرة والجيزة' },
+    { n:'الجيزة', f:65, t:'القاهرة والجيزة' },
+    { n:'القليوبية', f:65, t:'القاهرة والجيزة' },
+    { n:'الإسكندرية', f:65, t:'القاهرة والجيزة' },
+    { n:'الدقهلية', f:75, t:'الدلتا والقناة' },
+    { n:'الشرقية', f:75, t:'الدلتا والقناة' },
+    { n:'الغربية', f:75, t:'الدلتا والقناة' },
+    { n:'المنوفية', f:75, t:'الدلتا والقناة' },
+    { n:'كفر الشيخ', f:75, t:'الدلتا والقناة' },
+    { n:'دمياط', f:75, t:'الدلتا والقناة' },
+    { n:'بورسعيد', f:75, t:'الدلتا والقناة' },
+    { n:'الإسماعيلية', f:75, t:'الدلتا والقناة' },
+    { n:'السويس', f:75, t:'الدلتا والقناة' },
+    { n:'البحيرة', f:75, t:'الدلتا والقناة' },
+    { n:'الفيوم', f:90, t:'الصعيد والمحافظات البعيدة' },
+    { n:'بني سويف', f:90, t:'الصعيد والمحافظات البعيدة' },
+    { n:'المنيا', f:90, t:'الصعيد والمحافظات البعيدة' },
+    { n:'أسيوط', f:90, t:'الصعيد والمحافظات البعيدة' },
+    { n:'سوهاج', f:90, t:'الصعيد والمحافظات البعيدة' },
+    { n:'قنا', f:90, t:'الصعيد والمحافظات البعيدة' },
+    { n:'الأقصر', f:90, t:'الصعيد والمحافظات البعيدة' },
+    { n:'أسوان', f:90, t:'الصعيد والمحافظات البعيدة' },
+    { n:'البحر الأحمر', f:90, t:'الصعيد والمحافظات البعيدة' },
+    { n:'مطروح', f:90, t:'الصعيد والمحافظات البعيدة' },
+    { n:'شمال سيناء', f:90, t:'الصعيد والمحافظات البعيدة' },
+    { n:'جنوب سيناء', f:90, t:'الصعيد والمحافظات البعيدة' },
+    { n:'الوادي الجديد', f:90, t:'الصعيد والمحافظات البعيدة' }
+  ];
+
+  var state = { color:'black', size:null, qty:1, gov:null, frame:'jacket' };
+
+  function money(n){ return n.toLocaleString('en-US') + ' جنيه'; }
+
+  /* ---------- gallery frames ---------- */
+  var FRAMES = {
+    jacket:
+      '<svg viewBox="0 0 400 400" role="img" aria-label="رسم توضيحي لجاكيت ALVEO من الأمام">' +
+        '<g>' +
+          '<path d="M146 54 L98 74 L74 250 L118 264 L140 124 Z" fill="var(--g-main)" stroke="var(--g-line)" stroke-width="2" stroke-linejoin="round"/>' +
+          '<path d="M254 54 L302 74 L326 250 L282 264 L260 124 Z" fill="var(--g-main)" stroke="var(--g-line)" stroke-width="2" stroke-linejoin="round"/>' +
+          '<path d="M146 54 Q200 38 254 54 L264 278 Q200 292 136 278 Z" fill="var(--g-main)" stroke="var(--g-line)" stroke-width="2"/>' +
+          '<path d="M146 54 Q200 38 254 54 L252 70 Q200 54 148 70 Z" fill="var(--g-dark)"/>' +
+          '<path d="M178 48 Q200 76 222 48 L228 64 Q200 92 172 64 Z" fill="var(--g-line)"/>' +
+          '<line x1="200" y1="78" x2="200" y2="282" stroke="var(--g-line)" stroke-width="2.5" stroke-dasharray="6 4"/>' +
+          '<circle cx="200" cy="80" r="4" fill="var(--g-accent)"/>' +
+          '<path d="M150 206 L188 222" stroke="var(--g-line)" stroke-width="2.5" stroke-linecap="round"/>' +
+          '<path d="M250 206 L212 222" stroke="var(--g-line)" stroke-width="2.5" stroke-linecap="round"/>' +
+          '<rect x="136" y="278" width="128" height="15" fill="var(--g-dark)"/>' +
+          '<text x="156" y="110" fill="var(--g-accent)" font-family="Almarai,sans-serif" font-size="13" font-weight="800" letter-spacing="1.6">ALVEO</text>' +
+        '</g>' +
+      '</svg>',
+    pants:
+      '<svg viewBox="0 0 400 440" role="img" aria-label="رسم توضيحي لبنطلون ALVEO من الأمام">' +
+        '<path d="M140 60 L260 60 L254 400 L206 400 L200 220 L194 400 L146 400 Z" fill="var(--g-main)" stroke="var(--g-line)" stroke-width="2"/>' +
+        '<rect x="140" y="60" width="120" height="20" fill="var(--g-dark)"/>' +
+        '<line x1="140" y1="80" x2="260" y2="80" stroke="var(--g-line)" stroke-width="1.5"/>' +
+        '<line x1="148" y1="96" x2="148" y2="396" stroke="var(--g-accent)" stroke-width="4" opacity=".9"/>' +
+        '<line x1="252" y1="96" x2="252" y2="396" stroke="var(--g-accent)" stroke-width="4" opacity=".9"/>' +
+        '<path d="M176 84 q10 12 0 22" fill="none" stroke="var(--g-line)" stroke-width="2"/>' +
+        '<text x="150" y="112" fill="var(--g-line)" font-family="Almarai,sans-serif" font-size="11" letter-spacing="1.4">ALVEO</text>' +
+      '</svg>',
+    detail:
+      '<svg viewBox="0 0 400 440" role="img" aria-label="رسم توضيحي لتفاصيل القماش والحزام">' +
+        '<rect x="40" y="90" width="320" height="240" rx="10" fill="var(--g-main)" stroke="var(--g-line)" stroke-width="2"/>' +
+        '<g stroke="var(--g-line)" stroke-width="1" opacity=".55">' +
+          '<line x1="40" y1="120" x2="360" y2="120"/><line x1="40" y1="150" x2="360" y2="150"/>' +
+          '<line x1="40" y1="180" x2="360" y2="180"/><line x1="40" y1="210" x2="360" y2="210"/>' +
+          '<line x1="40" y1="240" x2="360" y2="240"/><line x1="40" y1="270" x2="360" y2="270"/>' +
+          '<line x1="40" y1="300" x2="360" y2="300"/>' +
+        '</g>' +
+        '<rect x="40" y="278" width="320" height="26" fill="var(--g-accent)"/>' +
+        '<rect x="40" y="304" width="320" height="26" fill="var(--g-dark)"/>' +
+        '<text x="56" y="322" fill="var(--g-accent)" font-family="Almarai,sans-serif" font-size="13" font-weight="800" letter-spacing="2">ALVEO</text>' +
+        '<circle cx="330" cy="140" r="16" fill="none" stroke="var(--g-line)" stroke-width="2"/>' +
+        '<circle cx="330" cy="140" r="6" fill="var(--g-line)"/>' +
+      '</svg>',
+    colors:
+      '<svg viewBox="0 0 400 440" role="img" aria-label="ألوان المنتج الثلاثة">' +
+        '<circle cx="150" cy="150" r="72" fill="#17171a" stroke="#b9b1a5"/>' +
+        '<circle cx="250" cy="230" r="72" fill="#4a5340" stroke="#b9b1a5"/>' +
+        '<circle cx="150" cy="310" r="72" fill="#6f7175" stroke="#b9b1a5"/>' +
+        '<text x="120" y="156" fill="#f4f1ea" font-family="Almarai,sans-serif" font-size="13" font-weight="700">أسود</text>' +
+        '<text x="214" y="236" fill="#f4f1ea" font-family="Almarai,sans-serif" font-size="13" font-weight="700">زيتي</text>' +
+        '<text x="108" y="316" fill="#f4f1ea" font-family="Almarai,sans-serif" font-size="13" font-weight="700">رمادي</text>' +
+      '</svg>'
+  };
+
+  var slot = document.getElementById('frame-slot');
+  var gallery = document.getElementById('gallery');
+  function drawFrame(name){
+    slot.innerHTML = FRAMES[name] || FRAMES.jacket;
+    Array.prototype.forEach.call(document.querySelectorAll('.thumb'), function(b){
+      b.setAttribute('aria-current', b.getAttribute('data-frame') === name ? 'true' : 'false');
+    });
+    state.frame = name;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.thumb'), function(b){
+    b.addEventListener('click', function(){ drawFrame(b.getAttribute('data-frame')); });
+  });
+
+  /* ---------- colour / size / qty ---------- */
+  function applyColor(){
+    var c = COLORS[state.color];
+    gallery.style.setProperty('--g-main', c.main);
+    gallery.style.setProperty('--g-dark', c.dark);
+    gallery.style.setProperty('--g-line', c.line);
+    gallery.style.setProperty('--g-accent', c.accent);
+    document.getElementById('color-name').textContent = c.name;
+    document.getElementById('o-color').textContent = c.name;
+    document.getElementById('sum-variant').textContent = c.name + ' · ' + (state.size || 'لسه ماختارش');
+    document.getElementById('sb-variant').textContent = c.name + (state.size ? ' · ' + state.size : ' · اختار المقاس');
+    Array.prototype.forEach.call(document.querySelectorAll('.swatch'), function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-color') === state.color ? 'true' : 'false');
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.swatch'), function(b){
+    b.addEventListener('click', function(){ state.color = b.getAttribute('data-color'); applyColor(); });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.size[data-size]'), function(b){
+    b.addEventListener('click', function(){
+      state.size = b.getAttribute('data-size');
+      Array.prototype.forEach.call(document.querySelectorAll('.size[data-size]'), function(o){
+        o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+      });
+      var err = document.getElementById('size-err');
+      if (err) err.style.display = 'none';
+      document.getElementById('o-size').textContent = state.size;
+      applyColor();
+      renderTotals();
+    });
+  });
+
+  document.getElementById('qty-minus').addEventListener('click', function(){
+    state.qty = Math.max(1, state.qty - 1); renderTotals();
+  });
+  document.getElementById('qty-plus').addEventListener('click', function(){
+    state.qty = Math.min(MAXQTY, state.qty + 1); renderTotals();
+  });
+
+  /* ---------- governorates ---------- */
+  var govSel = document.getElementById('f-gov');
+  var groups = {};
+  GOVS.forEach(function(g){ (groups[g.t] = groups[g.t] || []).push(g); });
+  Object.keys(groups).forEach(function(label){
+    var og = document.createElement('optgroup');
+    og.label = label;
+    groups[label].forEach(function(g){
+      var o = document.createElement('option');
+      o.value = g.n; o.textContent = g.n + ' — ' + g.f + ' جنيه';
+      o.dataset.fee = g.f;
+      og.appendChild(o);
+    });
+    govSel.appendChild(og);
+  });
+  govSel.addEventListener('change', function(){
+    var opt = govSel.options[govSel.selectedIndex];
+    state.gov = opt && opt.value ? { name:opt.value, fee:Number(opt.dataset.fee) } : null;
+    renderTotals();
+  });
+
+  /* ---------- totals ---------- */
+  function renderTotals(){
+    var sub = PRICE * state.qty;
+    var ship = state.gov ? state.gov.fee : null;
+    var total = ship === null ? null : sub + ship;
+    document.getElementById('o-qty').textContent = state.qty;
+    document.getElementById('f-qty').value = state.qty;
+    document.getElementById('o-unit').textContent = money(PRICE);
+    document.getElementById('o-ship').textContent = ship === null ? 'يتحدد بعد المحافظة' : money(ship);
+    document.getElementById('o-total').textContent = total === null ? money(sub) + ' + الشحن' : money(total);
+    document.getElementById('sb-price').textContent = money(PRICE * state.qty);
+    document.getElementById('sum-price').textContent = money(PRICE * state.qty);
+  }
+
+  /* ---------- validation ---------- */
+  function field(name){ return document.querySelector('[data-field="' + name + '"]'); }
+  function setInvalid(name, bad){
+    var el = field(name);
+    if (el) el.setAttribute('data-invalid', bad ? 'true' : 'false');
+    var input = el && el.querySelector('input,select,textarea');
+    if (input) input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+    return !bad;
+  }
+  function validate(){
+    var ok = true;
+    var name = document.getElementById('f-name').value.trim();
+    var phone = document.getElementById('f-phone').value.replace(/[\s-]/g, '');
+    var gov = govSel.value;
+    var addr = document.getElementById('f-address').value.trim();
+    ok = setInvalid('name', name.length < 3) && ok;
+    ok = setInvalid('phone', !/^01[0125][0-9]{8}$/.test(phone)) && ok;
+    ok = setInvalid('gov', !gov) && ok;
+    ok = setInvalid('address', addr.length < 10) && ok;
+    var sizeErr = document.getElementById('size-err');
+    if (!state.size){ if (sizeErr) sizeErr.style.display = 'block'; ok = false; }
+    else if (sizeErr) sizeErr.style.display = 'none';
+    return ok;
+  }
+
+  /* ---------- submit ---------- */
+  var form = document.getElementById('order-form');
+  var successSlot = document.getElementById('success-slot');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!validate()){
+      var first = form.querySelector('[data-invalid="true"] input, [data-invalid="true"] select, [data-invalid="true"] textarea');
+      if (first) first.focus();
+      else document.querySelector('.sizes .size').focus();
+      return;
+    }
+    var sub = PRICE * state.qty;
+    var ship = state.gov.fee;
+    var data = {
+      name: document.getElementById('f-name').value.trim(),
+      phone: document.getElementById('f-phone').value.trim(),
+      gov: state.gov.name,
+      address: document.getElementById('f-address').value.trim(),
+      notes: document.getElementById('f-notes').value.trim(),
+      color: COLORS[state.color].name,
+      size: state.size,
+      qty: state.qty,
+      sub: sub, ship: ship, total: sub + ship
+    };
+    renderSuccess(data);
+    successSlot.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c];
+    });
+  }
+
+  function renderSuccess(d){
+    successSlot.innerHTML =
+      '<div class="success" role="status">' +
+        '<span class="pill-demo">نسخة تجريبية — مفيش أوردر اتسجل</span>' +
+        '<h3>البيانات سليمة، بس مفيش حاجة اتبعتت</h3>' +
+        '<p>الصفحة دي مش متوصلة بأي سيرفر أو قاعدة بيانات، فالأوردر مش محفوظ ومش واصل لأي حد. في المتجر الحقيقي الخطوة الجاية كانت هتكون مكالمة تأكيد على الرقم اللي كتبته.</p>' +
+        '<div class="summary" style="margin-top:14px;background:#fbf9f5">' +
+          '<div class="row"><span>الاسم</span><b>' + esc(d.name) + '</b></div>' +
+          '<div class="row"><span>الموبايل</span><b dir="ltr">' + esc(d.phone) + '</b></div>' +
+          '<div class="row"><span>المحافظة</span><b>' + esc(d.gov) + '</b></div>' +
+          '<div class="row"><span>العنوان</span><b>' + esc(d.address) + '</b></div>' +
+          (d.notes ? '<div class="row"><span>ملاحظات</span><b>' + esc(d.notes) + '</b></div>' : '') +
+          '<div class="row"><span>الطلب</span><b>ترينج أوريجنال · ' + esc(d.color) + ' · ' + esc(d.size) + ' × ' + d.qty + '</b></div>' +
+          '<div class="row"><span>المنتج + الشحن</span><b>' + money(d.sub) + ' + ' + money(d.ship) + '</b></div>' +
+          '<div class="row total"><span>الإجمالي</span><b>' + money(d.total) + '</b></div>' +
+        '</div>' +
+        '<button class="btn btn-dark btn-block" type="button" id="wa-from-success" style="margin-top:14px">كمّل على واتساب</button>' +
+        '<p class="note-line" style="margin-top:10px"><b>ملاحظة:</b> الزرار بيفتح الرسالة بس — الرقم مش متوصل في النسخة التجريبية.</p>' +
+      '</div>';
+    var b = document.getElementById('wa-from-success');
+    if (b) b.addEventListener('click', function(){ openWa(buildMessage(true)); });
+  }
+
+  /* ---------- whatsapp ---------- */
+  function buildMessage(fromForm){
+    var name = document.getElementById('f-name').value.trim();
+    var phone = document.getElementById('f-phone').value.trim();
+    var addr = document.getElementById('f-address').value.trim();
+    var notes = document.getElementById('f-notes').value.trim();
+    var ship = state.gov ? state.gov.fee : null;
+    var total = PRICE * state.qty + (ship || 0);
+    var lines = [
+      'أهلاً ALVEO، عايز أطلب:',
+      '• المنتج: ترينج ALVEO أوريجنال',
+      '• اللون: ' + COLORS[state.color].name,
+      '• المقاس: ' + (state.size || 'محتاج مساعدة في المقاس'),
+      '• الكمية: ' + state.qty,
+      '• السعر: ' + money(PRICE * state.qty) + (ship ? ' + شحن ' + money(ship) : ' + الشحن'),
+      '• الإجمالي: ' + money(total)
+    ];
+    if (fromForm && name) {
+      lines.push('', 'بياناتي:', '• الاسم: ' + name);
+      if (phone) lines.push('• الموبايل: ' + phone);
+      if (state.gov) lines.push('• المحافظة: ' + state.gov.name);
+      if (addr) lines.push('• العنوان: ' + addr);
+      if (notes) lines.push('• ملاحظات: ' + notes);
+    }
+    return lines.join('\n');
+  }
+
+  var modal = document.getElementById('wa-modal');
+  var waText = document.getElementById('wa-text');
+  var lastFocus = null;
+  function openWa(text){
+    waText.textContent = text;
+    document.getElementById('copy-state').textContent = '';
+    lastFocus = document.activeElement;
+    modal.setAttribute('data-open', 'true');
+    document.getElementById('wa-close').focus();
+  }
+  function closeWa(){
+    modal.setAttribute('data-open', 'false');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.getElementById('wa-open').addEventListener('click', function(){ openWa(buildMessage(false)); });
+  document.getElementById('wa-open-2').addEventListener('click', function(){ openWa(buildMessage(false)); });
+  document.getElementById('wa-close').addEventListener('click', closeWa);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeWa(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && modal.getAttribute('data-open') === 'true') closeWa(); });
+
+  document.getElementById('wa-copy').addEventListener('click', function(){
+    var text = waText.textContent;
+    var out = document.getElementById('copy-state');
+    function done(){ out.textContent = 'اتنسخت. الصقها في أي محادثة.'; }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly',''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      out.textContent = ok ? 'اتنسخت. الصقها في أي محادثة.' : 'النسخ مش مسموح في المتصفح ده — علّم على النص وانسخه بإيدك.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  /* ---------- sticky bar ---------- */
+  var bar = document.getElementById('sticky-bar');
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function(){
+      bar.setAttribute('data-show', window.scrollY > 620 ? 'true' : 'false');
+      ticking = false;
+    });
+  }, { passive:true });
+
+  /* ---------- init ---------- */
+  var sizeErr = document.createElement('span');
+  sizeErr.className = 'err'; sizeErr.id = 'size-err'; sizeErr.style.display = 'none';
+  sizeErr.textContent = 'اختار المقاس الأول.';
+  document.querySelector('.sizes').parentNode.appendChild(sizeErr);
+  drawFrame('jacket');
+  applyColor();
+  renderTotals();
+})();
+</script>
+</body>
+</html>
